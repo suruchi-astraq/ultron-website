@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultron Docs — How to use OpsPilot AI</title>
+<meta name="description" content="Documentation for Ultron (OpsPilot AI): getting started, core concepts, a step-by-step security questionnaire walkthrough, examples, and department use cases.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234D7CFE'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='%23080B11' font-family='sans-serif' font-weight='700'>%E2%9C%93</text></svg>">
+<script>
+  // Apply saved theme before first paint to avoid a flash
+  (function(){try{var t=localStorage.getItem('theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+</script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand">
+      <span class="mark"></span> Ultron <small>OpsPilot AI</small>
+    </a>
+    <div class="nav-actions">
+      <div class="nav-links" id="navlinks">
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#governance">Governance</a>
+        <a href="index.html#usecases">Use cases</a>
+        <a href="docs.html" style="color:var(--verified)">Docs</a>
+        <a href="index.html#cta" class="nav-cta">Request access</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="nav-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap docs-layout">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="docs-nav">
+    <div class="grp">
+      <div class="grp-title">Start here</div>
+      <a href="#overview">Overview</a>
+      <a href="#quickstart">Quick start</a>
+      <a href="#concepts">Core concepts</a>
+    </div>
+    <div class="grp">
+      <div class="grp-title">Using Ultron</div>
+      <a href="#families">The two workflow families</a>
+      <a href="#walkthrough">Walkthrough: security questionnaire</a>
+      <a href="#review">Review, approve &amp; memory</a>
+      <a href="#builder">The visual builder</a>
+      <a href="#export">Exporting results</a>
+    </div>
+    <div class="grp">
+      <div class="grp-title">In practice</div>
+      <a href="#examples">Examples</a>
+      <a href="#usecases-doc">Use cases by team</a>
+      <a href="#bestpractices">Best practices</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </aside>
+
+  <!-- ============ BODY ============ -->
+  <main class="docs-body">
+
+    <h1 id="overview">Using Ultron</h1>
+    <p class="doc-lede">Ultron (product surface: <strong>OpsPilot AI</strong>) ingests your organization's private documents, retrieves cited evidence, drafts useful work products, routes them through human review, and learns from approved answers as reusable memory. This guide shows you how to put it to work.</p>
+
+    <div class="callout">
+      <div class="ct">The one idea to hold onto</div>
+      <p>Ultron is not a chat box. It's a <strong>governed workflow</strong>: every answer it produces is grounded in your documents, cited, reviewable, and auditable — and it won't ship until a human signs off where you require one.</p>
+    </div>
+
+    <h2 id="quickstart">Quick start</h2>
+    <p>You can go from a folder of documents to your first cited, reviewed answer in about ten minutes. There's no prompt engineering and no data-science setup.</p>
+    <ol class="step-list">
+      <li><b>Create a knowledge base</b> Think of a knowledge base (also called a “vault”) as a scoped container for a set of documents, the runs against them, and the answers you approve. Give it a name like “Security &amp; Trust.”</li>
+      <li><b>Upload your documents</b> Drop in the source material — policies, SOC 2 reports, prior questionnaires, handbooks, contracts. Supported formats: <strong>.txt, .csv, .pdf, .docx, .xlsx, .xlsm</strong>. Ultron parses and indexes each one into citeable pieces.</li>
+      <li><b>Configure your AI provider</b> In Settings, choose your language and embedding model — a hosted provider like OpenAI, or a self-hosted model that runs inside your own network. This is a one-time step per organization.</li>
+      <li><b>Pick a workflow and start a run</b> Choose an agent from the template catalog (for example, <em>Security Questionnaire Response</em>), point it at your knowledge base, upload the questionnaire, and run it.</li>
+      <li><b>Review the drafted answers</b> Ultron drafts each answer with citations and hands you a review queue. Approve, edit, or reject each one.</li>
+      <li><b>Export &amp; reuse</b> Export the finished packet to CSV or XLSX. Any answer you approved “to memory” is now reusable evidence for your next run.</li>
+    </ol>
+
+    <div class="callout warn">
+      <div class="ct">Before a real run</div>
+      <p>The default built-in models are intentionally lightweight and meant for local testing. For demo- or production-quality answers, configure a real LLM and embedding provider in Settings first.</p>
+    </div>
+
+    <h2 id="concepts">Core concepts</h2>
+    <p>A handful of terms show up throughout the product. Once these click, everything else follows.</p>
+    <table class="concept-table">
+      <thead><tr><th>Term</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Knowledge base</td><td>A scoped container (a “vault”) for documents, retrieval, runs, and approved memory. You'll usually have one per domain — security, HR, finance.</td></tr>
+        <tr><td>Document</td><td>An uploaded file, parsed and embedded into small, citeable, searchable chunks called blocks.</td></tr>
+        <tr><td>Tool</td><td>A single reusable step — e.g. <em>extract questions</em>, <em>retrieve evidence</em>, <em>draft answer</em>, <em>create review items</em>.</td></tr>
+        <tr><td>Agent</td><td>A governed workflow: an ordered chain of tools that produces cited, reviewable output. It's deterministic — <strong>not</strong> a free-form planner that improvises.</td></tr>
+        <tr><td>Run</td><td>One execution of a workflow against a knowledge base, with a record of every step's inputs, outputs, and timing.</td></tr>
+        <tr><td>Review item</td><td>The unit a human approves: the question, the draft answer, its citations, its confidence, and any missing information.</td></tr>
+        <tr><td>Approved memory</td><td>An answer a human approved, stored and embedded so it can be reused as trusted evidence in future runs.</td></tr>
+        <tr><td>Trace event</td><td>An observability record around retrieval, generation, verification, and caching — the audit trail.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="families">The two workflow families</h2>
+    <p>Everything in Ultron is one of two kinds of workflow, connected through the knowledge base. Understanding this split is what makes the platform feel “plug-and-play.”</p>
+    <h3>1. Ingestion pipelines — fill a knowledge base</h3>
+    <p>These pull documents <em>into</em> a knowledge base from a source (an upload today; connectors like Notion or Google Drive are on the roadmap). They're triggered or scheduled, and they involve no AI reasoning and no human review — they just populate the vault.</p>
+    <h3>2. Reasoning &amp; review workflows — consume a knowledge base</h3>
+    <p>These read <em>from</em> a knowledge base: retrieve evidence → draft a cited answer → route to human review → save to memory → export. This is the governed, human-in-the-loop part.</p>
+    <div class="callout">
+      <div class="ct">Why the split matters</div>
+      <p>You can swap how a vault gets filled — say, change an upload for a Notion sync — without touching any reasoning workflow that reads from it. Your governed workflows never break when a data source changes.</p>
+    </div>
+
+    <h2 id="walkthrough">Walkthrough: completing a security questionnaire</h2>
+    <p>This is Ultron's flagship workflow and the clearest way to see the whole loop. Suppose a customer sent you a 120-question security questionnaire.</p>
+    <ol class="step-list">
+      <li><b>Select your knowledge base</b> Choose the vault holding your security evidence — SOC 2 report, security policy, data-processing agreement, and any past questionnaires.</li>
+      <li><b>Upload the questionnaire</b> Ultron's <em>extract questions</em> step reads the file and pulls out each individual question, even from a messy spreadsheet or PDF.</li>
+      <li><b>Let it retrieve and draft</b> For every question, it runs hybrid search over your documents and approved memory, ranks the best evidence, and drafts an answer from that evidence only. Each sentence gets its citations.</li>
+      <li><b>Watch it refuse when it should</b> If a question has no supporting evidence, Ultron marks it <em>insufficient</em> and refuses to answer rather than inventing one — flagging it for you to handle.</li>
+      <li><b>Work the review queue</b> Each drafted answer appears with its citations, a confidence signal, and any missing info. Approve the good ones, edit the near-misses, reject or request more info on the rest.</li>
+      <li><b>Save the best answers to memory</b> Approving “to memory” turns that answer into reusable evidence. The next questionnaire that asks the same thing starts already answered.</li>
+      <li><b>Export the packet</b> Export to CSV or XLSX — question, final answer, and citations — ready to send back to the customer.</li>
+    </ol>
+
+    <h2 id="review">Review, approve &amp; memory</h2>
+    <p>Human review is the heart of the product, not a checkbox. For each review item you can:</p>
+    <ul>
+      <li><strong>Approve</strong> — accept the drafted answer as-is.</li>
+      <li><strong>Edit</strong> — refine the wording, then approve.</li>
+      <li><strong>Request info</strong> — mark it as needing more evidence or input before it can be answered.</li>
+      <li><strong>Reject</strong> — discard an answer that doesn't hold up.</li>
+    </ul>
+    <p>Every item shows you the <strong>citations</strong> behind the answer, a <strong>verification status</strong> (was every claim grounded?), a <strong>confidence</strong> signal, the <strong>retrieval trace</strong> you can open, and any <strong>unsupported claims</strong> that were flagged. When you approve with <em>save to memory</em>, that answer becomes a knowledge entry — embedded and retrievable as evidence in later runs, tagged by workflow type.</p>
+
+    <h2 id="builder">The visual builder</h2>
+    <p>Every workflow is also a node graph you can open, read, and edit on a drag-and-drop canvas — an <em>Input</em> node, a chain of tool steps, and an <em>Output</em> node.</p>
+    <ul>
+      <li><strong>View any template</strong> as a graph via “Open in builder.”</li>
+      <li><strong>Create a draft</strong> from a published template, then add tool nodes from a categorized palette, wire them together, and configure each one (its tool, its input mapping, and whether its review gate is off, optional, or mandatory).</li>
+      <li><strong>Validate before publishing</strong> — the builder checks for at least one tool node, unique step keys, known tools, and no cycles.</li>
+      <li><strong>Publish a new version</strong> — published templates are read-only; editing clones a fresh draft, so you never break something in production by accident.</li>
+      <li><strong>Run and inspect</strong> straight from the canvas, examining each step's inputs and outputs.</li>
+    </ul>
+
+    <h2 id="export">Exporting results</h2>
+    <p>Completed security-questionnaire runs export to <strong>CSV and XLSX</strong> — each row a question, its approved final answer, and its citations — so you have a clean, auditable record to send onward. Broader delivery options (for example, pushing output to Slack or Notion) are on the roadmap.</p>
+
+    <h2 id="examples">Examples</h2>
+    <p>A few concrete answers Ultron produces, showing how citations and refusals look in practice.</p>
+
+    <div class="example">
+      <div class="ex-head"><span>Grounded answer</span><span class="badge verified"><span class="dot"></span> Verified</span></div>
+      <div class="ex-body">
+        <div class="ex-q">Q: “How often do you perform penetration testing?”</div>
+        <div class="ex-a">We engage an independent third party to perform <mark>penetration testing at least annually</mark>, and after any <mark>significant change to production infrastructure</mark>. Findings are tracked to remediation with severity-based SLAs.</div>
+        <div class="cite-row">
+          <span class="cite">Security Policy · §7.2</span>
+          <span class="cite">SOC 2 Type II · p.28</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="ex-head"><span>Reused from approved memory</span><span class="badge verified"><span class="dot"></span> Memory</span></div>
+      <div class="ex-body">
+        <div class="ex-q">Q: “Where is customer data hosted?”</div>
+        <div class="ex-a">Customer data is hosted in <mark>AWS us-east-1 and eu-west-1</mark>, with data residency honored per contract. <em>This answer was approved in a prior questionnaire and reused as evidence.</em></div>
+        <div class="cite-row">
+          <span class="cite">Approved memory · Q1 2026</span>
+          <span class="cite">Infrastructure Overview · p.4</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="ex-head"><span>Honest refusal</span><span class="badge refuse"><span class="dot"></span> Insufficient evidence</span></div>
+      <div class="ex-body">
+        <div class="ex-q">Q: “Do you hold FedRAMP authorization?”</div>
+        <div class="ex-a" style="color:var(--text-dim)">No supporting evidence was found in the knowledge base. Ultron declined to answer and flagged this item for a human to address, rather than guessing. <strong style="color:var(--refuse)">→ Routed to reviewer.</strong></div>
+      </div>
+    </div>
+
+    <h2 id="usecases-doc">Use cases by team</h2>
+    <p>The same governed loop adapts to any document-heavy team. Tags below: <span class="pill today">today</span> works now · <span class="pill integ">+ integration</span> needs a connector or trigger.</p>
+
+    <h3>Security &amp; Trust</h3>
+    <p>Security questionnaire response, vendor security review, and trust-center refresh — draft cited answers, reuse memory, export packets.</p>
+    <div class="tag-row"><span class="pill today">Questionnaire response</span><span class="pill today">Vendor security review</span><span class="pill integ">Trust-center refresh</span></div>
+
+    <h3>Legal &amp; Compliance</h3>
+    <p>Contract summary &amp; risk, NDA/redline review, regulatory response drafts, and policy gap analysis — summarize, flag risks, approve language.</p>
+    <div class="tag-row"><span class="pill today">Contract summary &amp; risk</span><span class="pill today">NDA / redline</span><span class="pill today">Regulatory response</span><span class="pill today">Policy gap analysis</span></div>
+
+    <h3>HR Operations</h3>
+    <p>Policy Q&amp;A grounded in the handbook, onboarding pack generation, and benefits/leave explainers — with escalation for sensitive items.</p>
+    <div class="tag-row"><span class="pill today">HR policy Q&amp;A</span><span class="pill today">Onboarding pack</span><span class="pill today">Benefits explainer</span></div>
+
+    <h3>Finance &amp; Audit</h3>
+    <p>Audit query responses and investor diligence packets with a full approval trail before anything leaves the building.</p>
+    <div class="tag-row"><span class="pill today">Audit query response</span><span class="pill today">Investor diligence</span><span class="pill integ">Monthly close narrative</span></div>
+
+    <h3>Procurement / Vendor Risk</h3>
+    <p>Assess a vendor by comparing their evidence to your internal baseline and flagging the gaps; review subprocessor changes on a schedule.</p>
+    <div class="tag-row"><span class="pill today">Vendor risk assessment</span><span class="pill integ">Subprocessor change review</span></div>
+
+    <h3>Engineering &amp; Ops</h3>
+    <p>Runbook and architecture docs, incident postmortems, SOP documentation, and board update briefs — grounded in your own source material.</p>
+    <div class="tag-row"><span class="pill today">Runbook / architecture</span><span class="pill today">SOP documentation</span><span class="pill integ">Incident postmortem</span><span class="pill integ">Board update brief</span></div>
+
+    <h2 id="bestpractices">Best practices</h2>
+    <ul>
+      <li><strong>Feed it your best evidence.</strong> The quality of answers tracks the quality of the documents in the vault. Add your SOC 2, current policies, and prior approved answers.</li>
+      <li><strong>Keep vaults scoped.</strong> One knowledge base per domain keeps retrieval sharp and citations relevant.</li>
+      <li><strong>Approve to memory generously.</strong> Every answer you save compounds — future runs get faster and more consistent.</li>
+      <li><strong>Trust the refusals.</strong> A refusal isn't a failure; it's the system protecting you from an unsupported claim. Treat flagged items as your to-do list.</li>
+      <li><strong>Reindex after switching models.</strong> If you change your embedding provider, reprocess documents so retrieval uses the new representation.</li>
+    </ul>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>Is this just “chat with your documents”?</h3>
+    <p>No. A chat tool answers and moves on. Ultron grounds every claim in a source, verifies it, refuses when evidence is missing, routes to human review, and remembers what you approve. Governance is the product.</p>
+
+    <h3>Will it make up an answer if it can't find one?</h3>
+    <p>No. The citation verifier checks every sentence against retrieved evidence. If a claim isn't grounded, the answer is refused rather than hallucinated — with one strict retry before it gives up.</p>
+
+    <h3>Does my data get sent to a third-party model?</h3>
+    <p>Only the top few retrieved snippets for a given question are sent to the model — never your whole document set. You can also run entirely on self-hosted models inside your own network.</p>
+
+    <h3>Do I have to require review on everything?</h3>
+    <p>No. Review gates are configurable per step — off, optional, or mandatory — so you can automate the low-risk parts and gate the high-stakes ones.</p>
+
+    <h3>How do answers get faster over time?</h3>
+    <p>Approved answers become embedded memory. When a future run asks a similar question, that vetted answer is retrieved as evidence, so you're reviewing a known-good answer instead of drafting from scratch.</p>
+
+    <div class="callout" style="margin-top:44px">
+      <div class="ct">Ready to try it</div>
+      <p>Want a walkthrough on your own documents? <a class="inline" href="mailto:info@astraq.ai?subject=Ultron%20demo">Request access →</a></p>
+    </div>
+
+  </main>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="brand"><span class="mark"></span> Ultron <small>OpsPilot AI</small></a>
+        <p>The governed, AI-native workflow platform for document-heavy enterprise work.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#governance">Governance</a>
+        <a href="index.html#usecases">Use cases</a>
+      </div>
+      <div class="foot-col">
+        <h4>Docs</h4>
+        <a href="#quickstart">Quick start</a>
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="#examples">Examples</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="mailto:info@astraq.ai">Contact</a>
+        <a href="index.html#cta">Request access</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ultron · AstraQ</span>
+      <span>Cited · Reviewed · Remembered · Audited</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Active section highlighting in the docs sidebar
+  const links = [...document.querySelectorAll('.docs-nav a')];
+  const map = {};
+  links.forEach(l => { const id = l.getAttribute('href').slice(1); if (id) map[id] = l; });
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        if (map[e.target.id]) map[e.target.id].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+  document.querySelectorAll('.docs-body h1[id], .docs-body h2[id]').forEach(h => spy.observe(h));
+
+  document.querySelectorAll('#navlinks a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('navlinks').classList.remove('open');
+  }));
+
+  // Dark / light theme toggle
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>
